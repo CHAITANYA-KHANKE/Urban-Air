@@ -1,0 +1,55 @@
+[
+  {
+    "name": "Guest dashboard and truthful data source",
+    "status": "pass"
+  },
+  {
+    "name": "Preferences retain focus, personalize routine, and persist",
+    "status": "pass"
+  },
+  {
+    "name": "Local routine history and completion",
+    "status": "pass"
+  },
+  {
+    "name": "Assistant typed question and labelled fallback",
+    "status": "pass"
+  },
+  {
+    "name": "Indoor check-in prioritizes source control",
+    "status": "pass"
+  },
+  {
+    "name": "Swap filters and bookmarks",
+    "status": "pass"
+  },
+  {
+    "name": "City search and manual selection",
+    "status": "pass"
+  },
+  {
+    "name": "Knowledge guide opens",
+    "status": "pass"
+  },
+  {
+    "name": "Server input validation and medical safety",
+    "status": "pass"
+  },
+  {
+    "name": "Unavailable provider does not create replacement values",
+    "status": "pass"
+  },
+  {
+    "name": "Mobile navigation, routine, and no horizontal overflow",
+    "status": "pass"
+  },
+  {
+    "name": "Clear browser data flow",
+    "status": "pass"
+  },
+  {
+    "name": "No browser runtime errors",
+    "status": "pass",
+    "errors": []
+  }
+]

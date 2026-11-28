@@ -1,0 +1,31 @@
+[
+  {
+    "name": "India default is independent of browser timezone, with no automatic geolocation",
+    "status": "pass"
+  },
+  {
+    "name": "Worldwide search displays London, United Kingdom with its own timezone",
+    "status": "pass"
+  },
+  {
+    "name": "Ten-minute background data refresh preserves the selected city and never calls GPS",
+    "status": "pass"
+  },
+  {
+    "name": "API setup panel explains server-only secrets without collecting a browser key",
+    "status": "pass"
+  },
+  {
+    "name": "Routine generation uses a real endpoint and labels credential-free fallback",
+    "status": "pass"
+  },
+  {
+    "name": "Mobile global-city header and API setup do not overflow",
+    "status": "pass"
+  },
+  {
+    "name": "No runtime errors in additional workflows",
+    "status": "pass",
+    "errors": []
+  }
+]
