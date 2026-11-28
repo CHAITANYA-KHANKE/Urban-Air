@@ -12,7 +12,7 @@
     "status": "pass"
   },
   {
-    "name": "API setup panel explains server-only secrets without collecting a browser key",
+    "name": "API status endpoint discloses configuration without exposing keys",
     "status": "pass"
   },
   {
