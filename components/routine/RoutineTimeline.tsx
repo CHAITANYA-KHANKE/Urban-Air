@@ -152,7 +152,14 @@ export function RoutineTimeline({
                   </div>
                   <div className="action-body">
                     <div className="action-title">
-                      <h3>{r.title}</h3>
+                      <div>
+                        <h3>{r.title}</h3>
+                        {r.title_hi && (
+                          <div style={{ fontSize: '12px', color: '#56715b', marginTop: '2px', fontWeight: 500 }}>
+                            {r.title_hi}
+                          </div>
+                        )}
+                      </div>
                       <button
                         className={`check-action ${done.includes(r.id) ? 'checked' : ''}`}
                         aria-label={`${done.includes(r.id) ? 'Undo completion: ' : 'Complete: '}${r.title}`}
@@ -163,12 +170,22 @@ export function RoutineTimeline({
                       </button>
                     </div>
                     <p>{r.instruction}</p>
+                    {r.instruction_hi && (
+                      <p style={{ fontSize: '12px', color: '#687864', fontStyle: 'italic', marginTop: '4px' }}>
+                        {r.instruction_hi}
+                      </p>
+                    )}
                     <div className="why">
                       <Leaf size={14} />
                       <span>
                         <strong>Why it helps:</strong> {r.reason}
                       </span>
                     </div>
+                    {r.estimatedImpact && (
+                      <div style={{ margin: '8px 0 4px', fontSize: '11px', color: '#275236', background: '#edf5ee', padding: '5px 10px', borderRadius: '5px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                        <strong>Estimated Exposure Reduction:</strong> {r.estimatedImpact}
+                      </div>
+                    )}
                     <div className="action-tags">
                       <Pill>{r.cost}</Pill>
                       <span>{r.effort} effort</span>

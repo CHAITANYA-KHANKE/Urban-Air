@@ -515,7 +515,7 @@ export default function AeriqApp() {
           onNavigate={go}
         />
 
-        <main className="main-content" id="main-content">
+        <main className="main-content" id="main-content" tabIndex={-1}>
           {!online && (
             <div className="info-strip offline-notice" role="status">
               <AlertCircle size={16} />

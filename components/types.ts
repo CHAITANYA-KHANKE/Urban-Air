@@ -17,6 +17,7 @@ export type Preferences = {
   budget: 'No-cost first' | 'Low-cost options' | 'Flexible';
   start: string;
   household: 'General household' | 'Household with children' | 'Household with older adults' | 'Prefer not to say';
+  lang?: 'en' | 'hi';
 };
 
 export type Pollutants = {
@@ -41,6 +42,12 @@ export type HourlyPoint = {
 export type AirData = {
   status: 'modelled' | 'stale' | 'unavailable';
   value?: number | null;
+  cpcb?: {
+    aqi: number;
+    category: 'Good' | 'Satisfactory' | 'Moderate' | 'Poor' | 'Very Poor' | 'Severe';
+    color: string;
+    bg: string;
+  } | null;
   source?: string;
   standard?: string;
   observedAt?: string;

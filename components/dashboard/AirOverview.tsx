@@ -159,6 +159,15 @@ export function AirOverview({
               </p>
             </div>
           </div>
+          {air?.cpcb && (
+            <div style={{ marginTop: '12px', padding: '10px 14px', borderRadius: '8px', background: air.cpcb.bg, border: `1px solid ${air.cpcb.color}40`, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div>
+                <span style={{ fontSize: '11px', fontWeight: 700, color: air.cpcb.color, textTransform: 'uppercase', letterSpacing: '0.04em' }}>India CPCB (NAQI): {air.cpcb.category}</span>
+                <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#415242' }}>National Indian AQI standard calculated from PM₂.₅ & PM₁₀</p>
+              </div>
+              <span style={{ fontSize: '20px', fontWeight: 800, color: air.cpcb.color, marginLeft: '12px' }}>{air.cpcb.aqi}</span>
+            </div>
+          )}
           <div className="aqi-scale">
             <i
               style={{
@@ -214,7 +223,7 @@ export function AirOverview({
                   hour: 'numeric',
                   minute: '2-digit',
                 })} · ${city.timezone || 'Asia/Kolkata'}`
-              : 'Open-Meteo / CAMS · Retry to check availability'}
+              : `Open-Meteo / CAMS · ${city.timezone || 'Asia/Kolkata'} · Retry to check availability`}
           </div>
         </section>
 

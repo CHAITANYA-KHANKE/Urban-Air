@@ -1,6 +1,13 @@
 const {chromium,expect}=require('@playwright/test');
 const fs=require('fs');
-(async()=>{const browser=await chromium.launch({channel:'chrome',headless:true});const context=await browser.newContext({viewport:{width:1440,height:1000},timezoneId:'Asia/Kolkata'});const page=await context.newPage();page.setDefaultTimeout(10000);const errors=[];page.on('pageerror',e=>errors.push(e.message));const results=[];
+(async()=>{
+let browser;
+try {
+  browser = await chromium.launch({ headless: true });
+} catch (e) {
+  browser = await chromium.launch({ channel: 'chrome', headless: true });
+}
+const context=await browser.newContext({viewport:{width:1440,height:1000},timezoneId:'Asia/Kolkata'});const page=await context.newPage();page.setDefaultTimeout(10000);const errors=[];page.on('pageerror',e=>errors.push(e.message));const results=[];
 async function test(name,fn){try{await fn();results.push({name,status:'pass'});console.log('PASS',name)}catch(e){results.push({name,status:'fail',error:e.message});console.log('FAIL',name,e.message);await page.keyboard.press('Escape').catch(()=>{})}}
 await page.goto('http://localhost:3000');
 await test('Guest dashboard and truthful data source',async()=>{await expect(page.getByText('Air around you',{exact:true})).toBeVisible();await page.waitForResponse(r=>r.url().includes('/api/air'),{timeout:20000}).catch(()=>{});await expect(page.locator('.source-caption')).toContainText('Open-Meteo');await page.getByRole('button',{name:'About this data',exact:true}).click();await expect(page.getByRole('dialog')).toContainText('US AQI (not CPCB AQI)');await page.getByRole('button',{name:'Close dialog'}).click()});

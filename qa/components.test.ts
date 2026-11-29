@@ -131,3 +131,54 @@ test('safeQualitativeText rejects dangerous claims and accepts safe guidance', (
   assert.equal(safeQualitativeText('This action delivers a guaranteed 45% reduction in smog exposure.'), false);
   assert.equal(safeQualitativeText('This simple home remedy cures all asthma symptoms.'), false);
 });
+
+test('calculateCpcbAqi accurately computes Indian NAQI categories and sub-indices', async () => {
+  const { calculateCpcbAqi } = await import('../lib/air');
+
+  // Good: PM2.5 <= 30
+  const good = calculateCpcbAqi(25, 40);
+  assert.equal(good?.category, 'Good');
+  assert.ok(good!.aqi <= 50);
+
+  // Satisfactory: PM2.5 between 31 and 60
+  const sat = calculateCpcbAqi(55, 80);
+  assert.equal(sat?.category, 'Satisfactory');
+  assert.ok(sat!.aqi >= 51 && sat!.aqi <= 100);
+
+  // Moderate: PM2.5 between 61 and 90
+  const mod = calculateCpcbAqi(75, 150);
+  assert.equal(mod?.category, 'Moderate');
+  assert.ok(mod!.aqi >= 101 && mod!.aqi <= 200);
+
+  // Poor: PM2.5 between 91 and 120
+  const poor = calculateCpcbAqi(110, 220);
+  assert.equal(poor?.category, 'Poor');
+  assert.ok(poor!.aqi >= 201 && poor!.aqi <= 300);
+
+  // Very Poor: PM2.5 between 121 and 250
+  const vpoor = calculateCpcbAqi(180, 380);
+  assert.equal(vpoor?.category, 'Very Poor');
+  assert.ok(vpoor!.aqi >= 301 && vpoor!.aqi <= 400);
+
+  // Severe: PM2.5 > 250
+  const severe = calculateCpcbAqi(320, 480);
+  assert.equal(severe?.category, 'Severe');
+  assert.ok(severe!.aqi >= 401);
+
+  // Null input yields null
+  assert.equal(calculateCpcbAqi(null, null), null);
+});
+
+test('buildRoutine provides bilingual titles and instructions for Hindi users', () => {
+  const routine = buildRoutine({
+    commute: 'Cycling',
+    budget: 'No-cost first',
+    start: '07:00',
+    household: 'Household with children',
+  });
+
+  assert.ok(routine[0].title_hi && routine[0].title_hi.length > 0);
+  assert.ok(routine[0].instruction_hi && routine[0].instruction_hi.length > 0);
+  assert.ok(routine[1].title_hi && routine[1].title_hi.length > 0);
+  assert.ok(routine[2].instruction_hi && routine[2].instruction_hi.length > 0);
+});
