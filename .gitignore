@@ -28,6 +28,7 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# OS files
+# OS & IDE files
 .DS_Store
 Thumbs.db
+AGENTS.md
